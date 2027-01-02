@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o SimpleAuth.zip -d plugin
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +14,8 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle build
+        working-directory: plugin
       - uses: actions/upload-artifact@v4
         with:
           name: SimpleAuth
-          path: build/libs/*.jar
-          
+          path: plugin/build/libs/*.jar
